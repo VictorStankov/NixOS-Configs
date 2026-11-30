@@ -213,6 +213,7 @@
     kitty
 
     claude-code
+    pkgs-stable.azure-cli
 
     pkgs-stable.anydesk
 
