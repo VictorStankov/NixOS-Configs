@@ -19,6 +19,10 @@
   programs.awsvpnclient.enable = true;
   services.resolved.enable = true;
 
+  # NetBird client daemon plus the tray UI; join with `netbird up`.
+  services.netbird.enable = true;
+  services.netbird.ui.enable = true;
+
   # Rootless so Docker's bridges live in their own network namespace; on the host
   # they show up as new LANs and make the AWS VPN client drop its sessions.
   virtualisation.docker.enable = false;
