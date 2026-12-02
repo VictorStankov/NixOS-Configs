@@ -1,0 +1,93 @@
+#!/usr/bin/env nix-shell
+#!nix-shell -i bash -p git
+#
+# Bootstrap a fresh NixOS install from github.com/VictorStankov/NixOS-Configs.
+#
+# Usage (as your normal user, not root):
+#   curl -LO <raw-gist-url>/nixos-init && chmod +x nixos-init && ./nixos-init
+#   or: nix-shell -p git --run 'bash nixos-init'
+#
+# Env overrides: REPO_URL, REPO_DIR, FLAKE_HOST
+
+set -euo pipefail
+
+REPO_URL="${REPO_URL:-https://github.com/VictorStankov/NixOS-Configs.git}"
+SSH_URL="git@github.com:VictorStankov/NixOS-Configs.git"
+REPO_DIR="${REPO_DIR:-$HOME/nixos_configs}"
+FLAKE_HOST="${FLAKE_HOST:-}"
+PROFILES=(vstankov minimoy)
+BACKUP_DIR="/etc/nixos.bak-$(date +%Y%m%d-%H%M%S)"
+
+# Fresh installs don't have flakes enabled yet.
+export NIX_CONFIG="experimental-features = nix-command flakes"
+
+log() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
+die() { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
+
+# Fallback if run with plain bash outside nix-shell.
+if ! command -v git >/dev/null; then
+    [ -f "$0" ] || die "git not found; run via: nix-shell -p git --run 'bash <script>'"
+    log "Entering nix-shell with git"
+    exec nix-shell -p git --run "bash '$0'"
+fi
+
+[ "$(id -u)" -ne 0 ] || die "Run this as your normal user; sudo is used where needed."
+
+# --- Profile ------------------------------------------------------------------
+if [ -z "$FLAKE_HOST" ]; then
+    PS3="Which profile do you want to install? "
+    select FLAKE_HOST in "${PROFILES[@]}"; do
+        [ -n "$FLAKE_HOST" ] && break
+        echo "Invalid choice, pick a number from the list."
+    done < /dev/tty
+    [ -n "$FLAKE_HOST" ] || die "No profile selected"
+fi
+log "Using profile '$FLAKE_HOST'"
+
+# --- Clone --------------------------------------------------------------------
+if [ -d "$REPO_DIR/.git" ]; then
+    log "Repository already exists at $REPO_DIR, pulling"
+    git -C "$REPO_DIR" pull --ff-only
+else
+    log "Cloning $REPO_URL into $REPO_DIR"
+    git clone "$REPO_URL" "$REPO_DIR"
+fi
+
+# --- Back up and link /etc/nixos ----------------------------------------------
+if [ -L /etc/nixos ]; then
+    log "/etc/nixos is already a symlink to $(readlink /etc/nixos), replacing it"
+    sudo rm /etc/nixos
+elif [ -e /etc/nixos ]; then
+    log "Backing up /etc/nixos to $BACKUP_DIR"
+    sudo mv /etc/nixos "$BACKUP_DIR"
+fi
+
+# --- Hardware config ---------------------------------------------------------
+# Tracked per host; only generate one for a host that doesn't have it yet.
+HW_FILE="$REPO_DIR/modules/hosts/$FLAKE_HOST/_hardware-configuration.nix"
+if [ -f "$HW_FILE" ]; then
+    log "Using tracked $HW_FILE"
+else
+    mkdir -p "$(dirname "$HW_FILE")"
+    if [ -f "$BACKUP_DIR/hardware-configuration.nix" ]; then
+        log "Copying generated hardware-configuration.nix to $HW_FILE"
+        cp "$BACKUP_DIR/hardware-configuration.nix" "$HW_FILE"
+    else
+        log "No generated hardware-configuration.nix found, generating $HW_FILE"
+        sudo nixos-generate-config --show-hardware-config > "$HW_FILE"
+    fi
+    # Flakes only see files known to git.
+    git -C "$REPO_DIR" add --intent-to-add "$HW_FILE"
+    log "Commit $HW_FILE and add a modules/hosts/$FLAKE_HOST/default.nix for this host"
+fi
+
+log "Linking $REPO_DIR -> /etc/nixos"
+sudo ln -s "$REPO_DIR" /etc/nixos
+
+# --- Rebuild ------------------------------------------------------------------
+log "Rebuilding NixOS with profile '$FLAKE_HOST'"
+sudo --preserve-env=PATH,NIX_CONFIG nixos-rebuild switch --flake "$REPO_DIR#$FLAKE_HOST"
+
+log "Done. Previous config backed up at ${BACKUP_DIR} (if it existed). Reboot recommended."
+log "Switch the remote to SSH once your key is set up: git -C $REPO_DIR remote set-url origin $SSH_URL"
+
