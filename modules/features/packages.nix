@@ -54,6 +54,12 @@ in {
       (callPackage ../../pkgs/voltius.nix {})
     ];
 
+    # `nh os switch` with no arguments rebuilds from this repo.
+    programs.nh = {
+      enable = true;
+      flake = "/home/${username}/nixos_configs";
+    };
+
     home-manager.users.${username}.imports = [self.homeModules.packages];
   };
 }
