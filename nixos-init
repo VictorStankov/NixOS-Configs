@@ -63,22 +63,17 @@ elif [ -e /etc/nixos ]; then
 fi
 
 # --- Hardware config ---------------------------------------------------------
-# Tracked per host; only generate one for a host that doesn't have it yet.
-HW_FILE="$REPO_DIR/modules/hosts/$FLAKE_HOST/_hardware-configuration.nix"
-if [ -f "$HW_FILE" ]; then
-    log "Using tracked $HW_FILE"
+# Replace the tracked one with this machine's. Left uncommitted on purpose;
+# flakes still pick up working-tree changes to tracked files.
+HOST_DIR="$REPO_DIR/modules/hosts/$FLAKE_HOST"
+HW_FILE="$HOST_DIR/_hardware-configuration.nix"
+[ -d "$HOST_DIR" ] || die "No host directory for profile '$FLAKE_HOST' at $HOST_DIR"
+if [ -f "$BACKUP_DIR/hardware-configuration.nix" ]; then
+    log "Copying generated hardware-configuration.nix to $HW_FILE"
+    cp "$BACKUP_DIR/hardware-configuration.nix" "$HW_FILE"
 else
-    mkdir -p "$(dirname "$HW_FILE")"
-    if [ -f "$BACKUP_DIR/hardware-configuration.nix" ]; then
-        log "Copying generated hardware-configuration.nix to $HW_FILE"
-        cp "$BACKUP_DIR/hardware-configuration.nix" "$HW_FILE"
-    else
-        log "No generated hardware-configuration.nix found, generating $HW_FILE"
-        sudo nixos-generate-config --show-hardware-config > "$HW_FILE"
-    fi
-    # Flakes only see files known to git.
-    git -C "$REPO_DIR" add --intent-to-add "$HW_FILE"
-    log "Commit $HW_FILE and add a modules/hosts/$FLAKE_HOST/default.nix for this host"
+    log "No generated hardware-configuration.nix found, generating $HW_FILE"
+    sudo nixos-generate-config --show-hardware-config > "$HW_FILE"
 fi
 
 log "Linking $REPO_DIR -> /etc/nixos"
