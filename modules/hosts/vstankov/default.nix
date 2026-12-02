@@ -20,6 +20,7 @@ in {
       self.nixosModules.ssh
       self.nixosModules.dotfiles
       self.nixosModules.packages
+      self.nixosModules.discord
       self.nixosModules.work-packages
       self.nixosModules.neovim
       self.nixosModules.vicinae
