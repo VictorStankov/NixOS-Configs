@@ -44,6 +44,15 @@ in {
         plasmashell."manage activities" = [];
       };
       input.keyboard.numlockOnStartup = "on";
+      input.touchpads = [
+        {
+          enable = true;
+          name = "SYNA311D:00 06CB:CFC9 Touchpad";
+          vendorId = "06cb";
+          productId = "cfc9";
+          naturalScroll = true;
+        }
+      ];
       configFile = {
         kcminputrc."Libinput/1133/49305/Logitech G502 X".PointerAcceleration = "-0.200";
         kcminputrc."Libinput/1133/49305/Logitech G502 X".PointerAccelerationProfile = 1;
