@@ -28,6 +28,7 @@ in {
 
     programs.plasma = {
       enable = true;
+      workspace.lookAndFeel = "org.kde.breezedark.desktop";
       powerdevil.AC.autoSuspend.action = "nothing";
       kscreenlocker = {
         autoLock = true;
@@ -39,6 +40,8 @@ in {
         "services/net.local.layout-switch.desktop"._launch = "Alt+Shift";
         "services/net.local.rofi.desktop"._launch = "Meta";
         "services/vicinae.desktop".toggle = "Meta";
+        # Default Meta+Q clashes with the Ghostty launcher above.
+        plasmashell."manage activities" = [];
       };
       input.keyboard.numlockOnStartup = "on";
       configFile = {
