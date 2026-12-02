@@ -11,7 +11,6 @@ in {
 
       shellAliases = {
         ll = "ls -la";
-        rebuild = "sudo nixos-rebuild switch --flake $(readlink -f /etc/nixos)";
       };
 
       oh-my-zsh = {
