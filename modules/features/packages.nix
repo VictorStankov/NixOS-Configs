@@ -11,7 +11,6 @@ in {
       brave
       telegram-desktop
       spotify
-      bitwarden-desktop
       rustdesk-flutter
       qalculate-qt
       libreoffice
