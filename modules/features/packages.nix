@@ -9,7 +9,6 @@ in {
   flake.homeModules.packages = {pkgs, ...}: {
     home.packages = with pkgs; [
       brave
-      librewolf
       telegram-desktop
       spotify
       rustdesk-flutter

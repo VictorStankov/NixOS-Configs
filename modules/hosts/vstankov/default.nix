@@ -26,6 +26,7 @@ in {
       self.nixosModules.neovim
       self.nixosModules.vicinae
       self.nixosModules.firefox
+      self.nixosModules.librewolf
       self.nixosModules.gaming
       self.nixosModules.nix-ld
       self.nixosModules.docker
