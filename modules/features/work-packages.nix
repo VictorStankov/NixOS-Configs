@@ -14,6 +14,7 @@ in {
       jetbrains.datagrip
       opentofu
       awscli2
+      bruno
     ];
   };
 
