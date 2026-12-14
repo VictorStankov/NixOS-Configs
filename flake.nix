@@ -23,6 +23,11 @@
       url = "github:VictorStankov/aws_vpn_client_flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    notion-calendar = {
+      url = "github:VictorStankov/notion_calendar_flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # Every .nix file under ./modules is a flake-parts module; paths containing

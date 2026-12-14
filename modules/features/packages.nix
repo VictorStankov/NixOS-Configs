@@ -1,5 +1,6 @@
 {
   self,
+  inputs,
   config,
   ...
 }: let
@@ -18,6 +19,7 @@ in {
       lazygit
       tmux
       localsend
+      inputs.notion-calendar.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
 
