@@ -22,6 +22,8 @@ in {
       self.nixosModules.packages
       self.nixosModules.bitwarden
       self.nixosModules.discord
+      self.nixosModules.stremio
+      self.nixosModules.qbittorrent
       self.nixosModules.work-packages
       self.nixosModules.neovim
       self.nixosModules.vicinae
