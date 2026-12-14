@@ -19,6 +19,7 @@ in {
       lazygit
       tmux
       localsend
+      ncdu
       inputs.notion-calendar.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
