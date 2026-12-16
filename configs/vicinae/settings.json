@@ -10,7 +10,14 @@
 
 {
    "$schema": "https://vicinae.com/schemas/config.json",
+   "favorites": [],
    "providers": {
+      "clipboard": {
+         "enabled": false,
+         "preferences": {
+            "monitoring": false
+         }
+      },
       "core": {
          "entrypoints": {
             "about": {

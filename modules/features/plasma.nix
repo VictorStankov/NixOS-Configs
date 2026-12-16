@@ -57,6 +57,8 @@ in {
         kcminputrc."Libinput/1133/49305/Logitech G502 X".PointerAcceleration = "-0.200";
         kcminputrc."Libinput/1133/49305/Logitech G502 X".PointerAccelerationProfile = 1;
         kcminputrc.Mouse.X11LibInputXAccelProfileFlat = true;
+        # Keep clipboard history in memory only; don't persist it across sessions.
+        klipperrc.General.KeepClipboardContents = false;
         kded5rc.Module-browserintegrationreminder.autoload = false;
         kded5rc.Module-device_automounter.autoload = false;
         kdeglobals.General.BrowserApplication = "brave-browser.desktop";
