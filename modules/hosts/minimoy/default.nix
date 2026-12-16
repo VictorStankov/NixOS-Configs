@@ -13,6 +13,7 @@ in {
       self.nixosModules.common
       self.nixosModules.plasma
       self.nixosModules.pipewire
+      self.nixosModules.bluetooth
       self.nixosModules.printing
       self.nixosModules.initrd-numlock
       self.nixosModules.zsh

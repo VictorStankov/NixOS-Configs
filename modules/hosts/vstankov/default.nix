@@ -21,6 +21,7 @@ in {
       self.nixosModules.dotfiles
       self.nixosModules.packages
       self.nixosModules.bitwarden
+      self.nixosModules.bluetooth
       self.nixosModules.discord
       self.nixosModules.stremio
       self.nixosModules.qbittorrent
