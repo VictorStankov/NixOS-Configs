@@ -15,7 +15,7 @@ REPO_URL="${REPO_URL:-https://github.com/VictorStankov/NixOS-Configs.git}"
 SSH_URL="git@github.com:VictorStankov/NixOS-Configs.git"
 REPO_DIR="${REPO_DIR:-$HOME/nixos_configs}"
 FLAKE_HOST="${FLAKE_HOST:-}"
-PROFILES=(vstankov minimoy)
+PROFILES=(vstankov minimoy sentinel-projects)
 BACKUP_DIR="/etc/nixos.bak-$(date +%Y%m%d-%H%M%S)"
 
 # Fresh installs don't have flakes enabled yet.

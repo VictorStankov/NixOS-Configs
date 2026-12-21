@@ -8,15 +8,10 @@
 in {
   flake.nixosModules.common = {...}: {
     imports = [
+      self.nixosModules.base
       inputs.home-manager.nixosModules.home-manager
       self.nixosModules.pkgs-stable
     ];
-
-    # Set your time zone.
-    time.timeZone = "Europe/Sofia";
-
-    # Select internationalisation properties.
-    i18n.defaultLocale = "en_US.UTF-8";
 
     i18n.extraLocaleSettings = {
       LC_ADDRESS = "bg_BG.UTF-8";
@@ -36,12 +31,7 @@ in {
       variant = "";
     };
 
-    # Define a user account. Don't forget to set a password with ‘passwd’.
-    users.users.${username} = {
-      isNormalUser = true;
-      description = "Victor Stankov";
-      extraGroups = ["networkmanager" "wheel"];
-    };
+    users.users.${username}.extraGroups = ["networkmanager"];
 
     home-manager = {
       useGlobalPkgs = true;
@@ -51,10 +41,5 @@ in {
         home.homeDirectory = "/home/${username}";
       };
     };
-
-    # Allow unfree packages
-    nixpkgs.config.allowUnfree = true;
-
-    nix.settings.experimental-features = ["nix-command" "flakes"];
   };
 }

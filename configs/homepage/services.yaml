@@ -1,0 +1,7 @@
+# https://gethomepage.dev/configs/services/
+- Network:
+    - AdGuard Home:
+        icon: adguard-home.png
+        href: http://adguard.internal.vstankov.com
+        description: DNS ad blocking
+        siteMonitor: http://127.0.0.1:3000

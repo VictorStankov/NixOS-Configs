@@ -1,0 +1,37 @@
+{
+  "users": [
+    {
+      "name": "admin",
+      "password": "$2y$12$xXJ6rtlG21UiHR4hXOB59OroBJ71HiMoBbcjaYqhQ3rRszdwj5Vee"
+    }
+  ],
+  "http": {
+    "address": "0.0.0.0:3000"
+  },
+  "dns": {
+    "bind_hosts": ["0.0.0.0"],
+    "port": 53,
+    "upstream_dns": [
+      "https://dns.quad9.net/dns-query"
+    ],
+    "bootstrap_dns": ["1.1.1.1", "9.9.9.9"]
+  },
+  "filtering": {
+    "protection_enabled": true,
+    "filtering_enabled": true
+  },
+  "filters": [
+    {
+      "enabled": true,
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
+      "name": "AdGuard DNS filter",
+      "id": 1
+    },
+    {
+      "enabled": true,
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt",
+      "name": "HaGeZi's Multi PRO",
+      "id": 2
+    }
+  ]
+}
