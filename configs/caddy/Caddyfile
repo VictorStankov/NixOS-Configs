@@ -1,0 +1,36 @@
+# Certificates come from Let's Encrypt through Cloudflare's DNS-01 challenge,
+# which works for the LAN-only names too. Public resolvers are used for the
+# challenge check so AdGuard's filtering and rewrites can't get in the way.
+(cloudflare) {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+		resolvers 1.1.1.1 1.0.0.1
+	}
+}
+
+# Public, port-forwarded from the router. Nothing to show yet.
+vstankov.com {
+	import cloudflare
+	respond 404
+}
+
+# LAN only. The router forwards 80/443 here too, so drop anything that isn't
+# from a private address. The *.internal wildcard certificate keeps service
+# names out of public certificate transparency logs.
+internal.vstankov.com, *.internal.vstankov.com {
+	import cloudflare
+
+	@public not remote_ip private_ranges
+	handle @public {
+		abort
+	}
+
+	@adguard host adguard.internal.vstankov.com
+	handle @adguard {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:8082
+	}
+}
