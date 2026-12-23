@@ -54,6 +54,14 @@ in {
       options = ["defaults" "nofail" "uid=1000" "gid=1000" "umask=022"];
     };
 
+    # Cap parallel builds (max 3 × 8 = 24 compiler processes) so large
+    # source builds can't exhaust RAM and freeze the system.
+    nix.settings.max-jobs = 3;
+    nix.settings.cores = 8;
+
+    # Compressed in-RAM swap; also lets systemd-oomd act on memory pressure.
+    zramSwap.enable = true;
+
     networking.hostName = "vstankov"; # Define your hostname.
 
     # Enable networking
