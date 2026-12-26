@@ -43,6 +43,8 @@ internal.vstankov.com, *.internal.vstankov.com {
 	@truenas host truenas.internal.vstankov.com
 	handle @truenas {
 		reverse_proxy https://192.168.0.161:443 {
+			# TrueNAS builds its redirects from the Host header.
+			header_up Host {host}
 			transport http {
 				tls_insecure_skip_verify
 			}
