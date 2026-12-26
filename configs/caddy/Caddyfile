@@ -14,6 +14,12 @@ vstankov.com {
 	respond 404
 }
 
+# Public. Short URL for the nixos-init script.
+nix.vstankov.com {
+	import cloudflare
+	redir https://raw.githubusercontent.com/VictorStankov/NixOS-Configs/refs/heads/main/nixos-init
+}
+
 # LAN only. The router forwards 80/443 here too, so drop anything that isn't
 # from a private address. The *.internal wildcard certificate keeps service
 # names out of public certificate transparency logs.
