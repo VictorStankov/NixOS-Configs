@@ -5,12 +5,9 @@
   ...
 }: let
   inherit (config) username;
-  configDirectory = ../../../configs;
 in {
   # Headless Proxmox VM for projects and home-network services.
   flake.nixosModules.sentinel-projects = {
-    lib,
-    pkgs,
     modulesPath,
     ...
   }: {
@@ -25,6 +22,9 @@ in {
       self.nixosModules.firefly-iii
       self.nixosModules.zsh
       self.nixosModules.neovim
+      self.nixosModules.adguardhome
+      self.nixosModules.homepage
+      self.nixosModules.caddy
     ];
 
     # Bootloader. Expects the VM to use OVMF (UEFI) firmware.
@@ -52,40 +52,6 @@ in {
       openssh.authorizedKeys.keyFiles = [../../../keys/sentinel-projects.pub];
     };
     security.sudo.wheelNeedsPassword = false;
-
-    # Settings in the JSON file are re-applied on every start; anything else changed in the web UI is kept.
-    services.adguardhome = {
-      enable = true;
-      mutableSettings = true;
-      openFirewall = true; # Web UI on :3000.
-      settings = lib.importJSON (configDirectory + "/adguardhome/settings.json");
-    };
-    networking.firewall.allowedTCPPorts = [53 80 443];
-    networking.firewall.allowedUDPPorts = [53 443]; # 443/udp for HTTP/3.
-
-    # Behind Caddy, so any Host header is fine.
-    services.homepage-dashboard = {
-      enable = true;
-      allowedHosts = "*";
-    };
-    # Serve the repo's YAML instead of the files the module generates from Nix options.
-    environment.etc = lib.genAttrs (map (name: "homepage-dashboard/${name}.yaml") ["bookmarks" "services" "settings" "widgets"]) (
-      path: {source = lib.mkForce (configDirectory + "/homepage/${baseNameOf path}");}
-    );
-    # The module only grants full /proc (needed by the CPU widget) based on its own `widgets` option.
-    systemd.services.homepage-dashboard.serviceConfig.ProcSubset = lib.mkForce "all";
-
-    services.caddy = {
-      enable = true;
-      package = pkgs.caddy.withPlugins {
-        plugins = ["github.com/caddy-dns/cloudflare@v0.2.4"];
-        hash = "sha256-tubXIDCJnO2mvdnPlZclwDhNGaeeYLSt7lnni3+pXDo=";
-      };
-      configFile = configDirectory + "/caddy/Caddyfile";
-      # Not in the store; create it on the VM, see the Caddyfile for what the token is used for.
-      #   sudo install -Dm600 /dev/stdin /var/lib/secrets/caddy.env <<< 'CLOUDFLARE_API_TOKEN=...'
-      environmentFile = "/var/lib/secrets/caddy.env";
-    };
 
     # Flakes need git to read the repo when rebuilding on the VM.
     programs.git.enable = true;
