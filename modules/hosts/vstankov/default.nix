@@ -24,6 +24,7 @@ in {
       self.nixosModules.bluetooth
       self.nixosModules.discord
       self.nixosModules.stremio
+      self.nixosModules.bambu-studio
       self.nixosModules.qbittorrent
       self.nixosModules.work-packages
       self.nixosModules.neovim
