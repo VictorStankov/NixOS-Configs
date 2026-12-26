@@ -6,6 +6,15 @@
     - TrueNAS:
         - icon: truenas.png
           href: https://truenas.internal.vstankov.com
+    - IT Tools:
+        - icon: it-tools.png
+          href: https://it-tools.internal.vstankov.com
+    - Firefly III:
+        - icon: firefly-iii.png
+          href: https://firefly.internal.vstankov.com
+    - Firefly III Importer:
+        - icon: firefly-iii.png
+          href: https://firefly-importer.internal.vstankov.com
 - Developer:
     - GitHub:
         - abbr: GH

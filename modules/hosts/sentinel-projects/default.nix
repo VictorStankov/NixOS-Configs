@@ -20,6 +20,8 @@ in {
       (modulesPath + "/profiles/minimal.nix")
 
       self.nixosModules.base
+      self.nixosModules.it-tools
+      self.nixosModules.firefly-iii
     ];
 
     # Bootloader. Expects the VM to use OVMF (UEFI) firmware.

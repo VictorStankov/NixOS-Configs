@@ -36,6 +36,28 @@ internal.vstankov.com, *.internal.vstankov.com {
 		reverse_proxy 127.0.0.1:3000
 	}
 
+	# The {$...} paths and sockets are set on the caddy service by the NixOS modules.
+	@ittools host it-tools.internal.vstankov.com
+	handle @ittools {
+		root * {$IT_TOOLS_ROOT}
+		try_files {path} /index.html
+		file_server
+	}
+
+	@firefly host firefly.internal.vstankov.com
+	handle @firefly {
+		root * {$FIREFLY_III_ROOT}
+		php_fastcgi unix/{$FIREFLY_III_SOCKET}
+		file_server
+	}
+
+	@fireflyimporter host firefly-importer.internal.vstankov.com
+	handle @fireflyimporter {
+		root * {$FIREFLY_III_IMPORTER_ROOT}
+		php_fastcgi unix/{$FIREFLY_III_IMPORTER_SOCKET}
+		file_server
+	}
+
 	# Both serve HTTPS with their own self-signed certificates.
 	@proxmox host proxmox.internal.vstankov.com
 	handle @proxmox {
