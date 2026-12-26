@@ -29,7 +29,7 @@ in {
         }
 
         export EDITOR=nvim
-        eval "$(direnv hook zsh)"
+        (( $+commands[direnv] )) && eval "$(direnv hook zsh)"
         export PATH=$PATH:~/bin
       '';
 

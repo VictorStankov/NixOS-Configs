@@ -20,8 +20,11 @@ in {
       (modulesPath + "/profiles/minimal.nix")
 
       self.nixosModules.base
+      self.nixosModules.home-manager
       self.nixosModules.it-tools
       self.nixosModules.firefly-iii
+      self.nixosModules.zsh
+      self.nixosModules.neovim
     ];
 
     # Bootloader. Expects the VM to use OVMF (UEFI) firmware.
@@ -103,6 +106,9 @@ in {
     # Before changing this value read the documentation for this option
     # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
     system.stateVersion = "26.05"; # Did you read the comment?
+
+    # Same idea as system.stateVersion, for home-manager.
+    home-manager.users.${username}.home.stateVersion = "26.05";
   };
 
   flake.nixosConfigurations.sentinel-projects = inputs.nixpkgs.lib.nixosSystem {

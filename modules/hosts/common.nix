@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   config,
   ...
 }: let
@@ -9,7 +8,7 @@ in {
   flake.nixosModules.common = {...}: {
     imports = [
       self.nixosModules.base
-      inputs.home-manager.nixosModules.home-manager
+      self.nixosModules.home-manager
       self.nixosModules.pkgs-stable
     ];
 
@@ -32,14 +31,5 @@ in {
     };
 
     users.users.${username}.extraGroups = ["networkmanager"];
-
-    home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      users.${username} = {
-        home.username = username;
-        home.homeDirectory = "/home/${username}";
-      };
-    };
   };
 }
