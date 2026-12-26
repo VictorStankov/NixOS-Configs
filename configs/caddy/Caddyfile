@@ -30,6 +30,25 @@ internal.vstankov.com, *.internal.vstankov.com {
 		reverse_proxy 127.0.0.1:3000
 	}
 
+	# Both serve HTTPS with their own self-signed certificates.
+	@proxmox host proxmox.internal.vstankov.com
+	handle @proxmox {
+		reverse_proxy https://192.168.0.160:8006 {
+			transport http {
+				tls_insecure_skip_verify
+			}
+		}
+	}
+
+	@truenas host truenas.internal.vstankov.com
+	handle @truenas {
+		reverse_proxy https://192.168.0.161:443 {
+			transport http {
+				tls_insecure_skip_verify
+			}
+		}
+	}
+
 	handle {
 		reverse_proxy 127.0.0.1:8082
 	}

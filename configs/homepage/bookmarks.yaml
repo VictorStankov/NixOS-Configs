@@ -1,4 +1,11 @@
 # https://gethomepage.dev/configs/bookmarks/
+- Infrastructure:
+    - Proxmox:
+        - icon: proxmox.png
+          href: https://proxmox.internal.vstankov.com
+    - TrueNAS:
+        - icon: truenas.png
+          href: https://truenas.internal.vstankov.com
 - Developer:
     - GitHub:
         - abbr: GH
