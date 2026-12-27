@@ -21,12 +21,13 @@ nix.vstankov.com {
 }
 
 # LAN only. The router forwards 80/443 here too, so drop anything that isn't
-# from a private address. The *.internal wildcard certificate keeps service
-# names out of public certificate transparency logs.
+# from a private address or the tailnet (100.64.0.0/10; its IPv6 range is
+# already inside private_ranges). The *.internal wildcard certificate keeps
+# service names out of public certificate transparency logs.
 internal.vstankov.com, *.internal.vstankov.com {
 	import cloudflare
 
-	@public not remote_ip private_ranges
+	@public not remote_ip private_ranges 100.64.0.0/10
 	handle @public {
 		abort
 	}
