@@ -25,6 +25,7 @@ in {
       self.nixosModules.adguardhome
       self.nixosModules.homepage
       self.nixosModules.caddy
+      self.nixosModules.tailscale
     ];
 
     # Bootloader. Expects the VM to use OVMF (UEFI) firmware.
@@ -36,6 +37,15 @@ in {
 
     # Lets Proxmox see the IP and shut the VM down cleanly. Enable "QEMU Guest Agent" in the VM options.
     services.qemuGuest.enable = true;
+
+    # Exit node and LAN subnet router; both still need approving in the Tailscale admin console.
+    services.tailscale = {
+      useRoutingFeatures = "server";
+      extraSetFlags = [
+        "--advertise-exit-node"
+        "--advertise-routes=192.168.0.0/24"
+      ];
+    };
 
     # Key-only SSH. Paste the public key into keys/sentinel-projects.pub.
     services.openssh = {

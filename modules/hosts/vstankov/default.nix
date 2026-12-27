@@ -36,6 +36,7 @@ in {
       self.nixosModules.docker
       self.nixosModules.virtualbox
       self.nixosModules.safenet
+      self.nixosModules.tailscale-gui
     ];
 
     # Bootloader.
