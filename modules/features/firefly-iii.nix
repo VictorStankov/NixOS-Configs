@@ -25,6 +25,9 @@
         DB_SOCKET = "/run/mysqld/mysqld.sock";
         DB_DATABASE = "firefly";
         DB_USERNAME = fireflyCfg.user;
+        # Set explicitly because php-fpm doesn't pass on the system timezone. The importer must use the
+        # same zone, or re-imported transactions get new timestamps and aren't seen as duplicates.
+        TZ = "UTC";
       };
     };
 
@@ -47,7 +50,23 @@
       enable = true;
       virtualHost = "firefly-importer.internal.vstankov.com";
       poolConfig = caddySocketAccess;
-      settings.FIREFLY_III_URL = "https://${fireflyCfg.virtualHost}";
+      settings = {
+        FIREFLY_III_URL = "https://${fireflyCfg.virtualHost}";
+        # Dates in import files are read in this zone.
+        TZ = fireflyCfg.settings.TZ;
+      };
+    };
+    # The importer submits everything as a batch except the last transaction, and that one request then
+    # runs the rules for every journal in the batch, which can take well over the 30s default (CPU time).
+    services.phpfpm.pools.firefly-iii.phpOptions.max_execution_time = "300";
+
+    # An import runs inside a single request; PHP's 30s default kills it after a few hundred transactions.
+    services.phpfpm.pools.firefly-iii-data-importer.phpOptions = {
+      max_execution_time = "0";
+      # PHP arms a max_input_time timer at request start and only replaces it with a non-zero
+      # max_execution_time, so with 0 the input timer (60s) stays active. -1 makes both use max_execution_time.
+      max_input_time = "-1";
+      memory_limit = "512M";
     };
 
     systemd.services.caddy.environment = {
