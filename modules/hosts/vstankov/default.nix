@@ -44,16 +44,17 @@ in {
     boot.loader.efi.canTouchEfiVariables = true;
 
     # Extra NTFS drives; nofail so boot continues if one is missing.
+    # Kernel ntfs3 driver: ntfs-3g (FUSE) broke under heavy Steam update commits.
     fileSystems."/home/${username}/mnt/steam-drive" = {
       device = "/dev/disk/by-uuid/6E6CC8EE6CC8B25F";
-      fsType = "ntfs";
-      options = ["defaults" "nofail" "uid=1000" "gid=1000" "umask=022"];
+      fsType = "ntfs3";
+      options = ["defaults" "nofail" "uid=1000" "gid=1000" "umask=022" "prealloc"];
     };
 
     fileSystems."/home/${username}/mnt/ssd-games" = {
       device = "/dev/disk/by-uuid/DC0A8FCC0A8FA25E";
-      fsType = "ntfs";
-      options = ["defaults" "nofail" "uid=1000" "gid=1000" "umask=022"];
+      fsType = "ntfs3";
+      options = ["defaults" "nofail" "uid=1000" "gid=1000" "umask=022" "prealloc"];
     };
 
     # Cap parallel builds (max 3 × 8 = 24 compiler processes) so large
