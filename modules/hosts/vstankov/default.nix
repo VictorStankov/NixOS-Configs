@@ -6,7 +6,7 @@
 }: let
   inherit (config) username;
 in {
-  flake.nixosModules.vstankov = {...}: {
+  flake.nixosModules.vstankov = {pkgs, ...}: {
     imports = [
       ./_hardware-configuration.nix
 
@@ -42,6 +42,8 @@ in {
     # Bootloader.
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
+
+    boot.kernelPackages = pkgs.linuxPackages_latest;
 
     # Extra NTFS drives; nofail so boot continues if one is missing.
     # Kernel ntfs3 driver: ntfs-3g (FUSE) broke under heavy Steam update commits.
